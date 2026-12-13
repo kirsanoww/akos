@@ -1,0 +1,96 @@
+$ docker run --rm akos-idz5 make test
+python3 tests/test_network.py build
+test_all_errors (__main__.NetworkTests.test_all_errors) ... ok
+test_bad_protocol_does_not_stop_server (__main__.NetworkTests.test_bad_protocol_does_not_stop_server) ... ok
+test_client_connect_before_server (__main__.NetworkTests.test_client_connect_before_server) ... ok
+test_concurrent_servers (__main__.NetworkTests.test_concurrent_servers) ... ok
+test_demo_wildcard (__main__.NetworkTests.test_demo_wildcard) ... ok
+test_duplicate_client_retry_is_bounded (__main__.NetworkTests.test_duplicate_client_retry_is_bounded) ... ok
+test_duplicate_completion (__main__.NetworkTests.test_duplicate_completion) ... ok
+test_duplicate_role (__main__.NetworkTests.test_duplicate_role) ... ok
+test_heartbeat_detects_silent_worker (__main__.NetworkTests.test_heartbeat_detects_silent_worker) ... ok
+test_invalid_arguments (__main__.NetworkTests.test_invalid_arguments) ... ok
+test_log_matches_console (__main__.NetworkTests.test_log_matches_console) ... ok
+test_manual_unloader_reconnect (__main__.NetworkTests.test_manual_unloader_reconnect) ... ok
+test_maximum_batch_snapshot (__main__.NetworkTests.test_maximum_batch_snapshot) ... ok
+test_missing_workers_timeout (__main__.NetworkTests.test_missing_workers_timeout) ... ok
+test_multiple_observers_same_events (__main__.NetworkTests.test_multiple_observers_same_events) ... ok
+test_no_observer (__main__.NetworkTests.test_no_observer) ... ok
+test_observer_disconnect_reconnect_snapshot (__main__.NetworkTests.test_observer_disconnect_reconnect_snapshot) ... ok
+test_observer_loss_keeps_event_order (__main__.NetworkTests.test_observer_loss_keeps_event_order) ... ok
+test_port_reuse (__main__.NetworkTests.test_port_reuse) ... ok
+test_processing_delay_and_overlap (__main__.NetworkTests.test_processing_delay_and_overlap) ... ok
+test_random_cases (__main__.NetworkTests.test_random_cases) ... ok
+test_reconnect_every_worker_role (__main__.NetworkTests.test_reconnect_every_worker_role) ... ok
+test_seed_results (__main__.NetworkTests.test_seed_results) ... ok
+test_server_crash_clients_exit (__main__.NetworkTests.test_server_crash_clients_exit) ... ok
+test_shutdown_signals (__main__.NetworkTests.test_shutdown_signals) ... ok
+test_slow_observer_does_not_block (__main__.NetworkTests.test_slow_observer_does_not_block) ... ok
+test_success (__main__.NetworkTests.test_success) ... ok
+test_tiny_buffers (__main__.NetworkTests.test_tiny_buffers) ... ok
+test_udp_loss_and_duplicates (__main__.NetworkTests.test_udp_loss_and_duplicates) ... ok
+test_udp_snapshot_and_packet_boundaries (__main__.NetworkTests.test_udp_snapshot_and_packet_boundaries) ... ok
+test_udp_wrong_session_and_future_packet (__main__.NetworkTests.test_udp_wrong_session_and_future_packet) ... ok
+test_unwritable_log (__main__.NetworkTests.test_unwritable_log) ... ok
+test_zero_parcels (__main__.NetworkTests.test_zero_parcels) ... ok
+test_zero_retries (__main__.NetworkTests.test_zero_retries) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 47.600s
+
+OK
+
+$ docker run --rm akos-idz5 make sanitize
+make BUILD=build/sanitize CFLAGS='-std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer' LDFLAGS='-fsanitize=address,undefined' test
+make[1]: Entering directory '/project'
+mkdir -p build/sanitize
+cc -D_POSIX_C_SOURCE=200809L -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/server.c src/model.c src/config.c src/net.c -fsanitize=address,undefined -o build/sanitize/center_server
+mkdir -p build/sanitize
+cc -D_POSIX_C_SOURCE=200809L -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer src/client.c src/net.c -fsanitize=address,undefined -o build/sanitize/center_worker
+mkdir -p build/sanitize
+cc -D_POSIX_C_SOURCE=200809L -std=c11 -O1 -g -Wall -Wextra -Wpedantic -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -DOBSERVER=1 src/client.c src/net.c -fsanitize=address,undefined -o build/sanitize/center_observer
+python3 tests/test_network.py build/sanitize
+test_all_errors (__main__.NetworkTests.test_all_errors) ... ok
+test_bad_protocol_does_not_stop_server (__main__.NetworkTests.test_bad_protocol_does_not_stop_server) ... ok
+test_client_connect_before_server (__main__.NetworkTests.test_client_connect_before_server) ... ok
+test_concurrent_servers (__main__.NetworkTests.test_concurrent_servers) ... ok
+test_demo_wildcard (__main__.NetworkTests.test_demo_wildcard) ... ok
+test_duplicate_client_retry_is_bounded (__main__.NetworkTests.test_duplicate_client_retry_is_bounded) ... ok
+test_duplicate_completion (__main__.NetworkTests.test_duplicate_completion) ... ok
+test_duplicate_role (__main__.NetworkTests.test_duplicate_role) ... ok
+test_heartbeat_detects_silent_worker (__main__.NetworkTests.test_heartbeat_detects_silent_worker) ... ok
+test_invalid_arguments (__main__.NetworkTests.test_invalid_arguments) ... ok
+test_log_matches_console (__main__.NetworkTests.test_log_matches_console) ... ok
+test_manual_unloader_reconnect (__main__.NetworkTests.test_manual_unloader_reconnect) ... ok
+test_maximum_batch_snapshot (__main__.NetworkTests.test_maximum_batch_snapshot) ... ok
+test_missing_workers_timeout (__main__.NetworkTests.test_missing_workers_timeout) ... ok
+test_multiple_observers_same_events (__main__.NetworkTests.test_multiple_observers_same_events) ... ok
+test_no_observer (__main__.NetworkTests.test_no_observer) ... ok
+test_observer_disconnect_reconnect_snapshot (__main__.NetworkTests.test_observer_disconnect_reconnect_snapshot) ... ok
+test_observer_loss_keeps_event_order (__main__.NetworkTests.test_observer_loss_keeps_event_order) ... ok
+test_port_reuse (__main__.NetworkTests.test_port_reuse) ... ok
+test_processing_delay_and_overlap (__main__.NetworkTests.test_processing_delay_and_overlap) ... ok
+test_random_cases (__main__.NetworkTests.test_random_cases) ... ok
+test_reconnect_every_worker_role (__main__.NetworkTests.test_reconnect_every_worker_role) ... ok
+test_seed_results (__main__.NetworkTests.test_seed_results) ... ok
+test_server_crash_clients_exit (__main__.NetworkTests.test_server_crash_clients_exit) ... ok
+test_shutdown_signals (__main__.NetworkTests.test_shutdown_signals) ... ok
+test_slow_observer_does_not_block (__main__.NetworkTests.test_slow_observer_does_not_block) ... ok
+test_success (__main__.NetworkTests.test_success) ... ok
+test_tiny_buffers (__main__.NetworkTests.test_tiny_buffers) ... ok
+test_udp_loss_and_duplicates (__main__.NetworkTests.test_udp_loss_and_duplicates) ... ok
+test_udp_snapshot_and_packet_boundaries (__main__.NetworkTests.test_udp_snapshot_and_packet_boundaries) ... ok
+test_udp_wrong_session_and_future_packet (__main__.NetworkTests.test_udp_wrong_session_and_future_packet) ... ok
+test_unwritable_log (__main__.NetworkTests.test_unwritable_log) ... ok
+test_zero_parcels (__main__.NetworkTests.test_zero_parcels) ... ok
+test_zero_retries (__main__.NetworkTests.test_zero_retries) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 118.766s
+
+OK
+make[1]: Leaving directory '/project'
+
+$ python3 tests/distributed.py
+PASS: 3 Linux containers, separate network namespaces, UDP, 30 deliveries, all exit codes 0
+SUMMARY reason=complete total=30 formed=30 delivered=30 rejected=0 pending=0 attempts=30
